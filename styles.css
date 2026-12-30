@@ -50,7 +50,7 @@ section {
     z-index: 2;
     background-color: var(--bg);
     border-bottom: var(--border);
-    width: 100vw;
+    width: 100%;
 }
 
 .header section {
@@ -66,14 +66,14 @@ section {
     height: 6rem;
 }
 
-.header section nav a {
+.header section nav :is(a, button) {
     margin: 0 1rem;
     font-size: 1.8rem;
     color: #fff;
     transition: 0.4s linear;
 }
 
-.header section nav a:hover {
+.header section nav :is(a, button):hover {
     color: var(--main-color);
     border-bottom: 0.1rem solid var(--main-color);
     padding-bottom: 0.5rem;
@@ -165,30 +165,57 @@ section {
          padding: 1rem 0;
 }
 
+#abrir-mapa {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
 .modal {
-   display: flex;
-   flex-direction: column;
-   background-color: transparent;
-   gap: 20px;
-   z-index: 4;
-   position: fixed;
-   top: 50%;
-   left: -30%;
-   transform: translate(-50%, -50%);
-   transition: left 1s linear;
+    margin: auto;
+    width: min(600px, 100% - 32px);
+    max-height: calc(100dvh - 32px);
+    background: transparent;
+    border: 0;
 }
 
-.mascara-modal {
-    visibility: hidden; 
-    z-index: 3;
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    background: linear-gradient(109deg, rgba(10, 12, 16, 0.99) 15%, rgba(10, 12, 16, 0.7) 50%, rgba(10, 12, 16, 0.99) 85%);
+.modal::backdrop {
+    background: linear-gradient(109deg, rgba(10, 12, 16, .99) 15%, rgba(10, 12, 16, .7) 50%, rgba(10, 12, 16, .99) 85%);
 }
 
+.modal .titulo {
+    font-size: clamp(2rem, 5vw, 4rem);
+    padding: 8px 48px 20px;
+}
 
+.modal iframe {
+    display: block;
+    width: 100%;
+    height: min(450px, 100dvh - 145px);
+}
 
+#fechar-mapa {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--main-color);
+    color: var(--bg);
+    font-size: 3rem;
+    cursor: pointer;
+}
 
+#abrir-mapa:focus-visible, #fechar-mapa:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
 
+@media (max-width: 480px) {
+    .caixa-principal { padding-top: 11rem; }
+    .caixa-principal div h3 { font-size: clamp(3.4rem, 12vw, 5rem); }
+    .header section { gap: 8px; justify-content: space-evenly; }
+    .header section nav :is(a, button) { font-size: 1.6rem; margin: 0 3px; }
+}

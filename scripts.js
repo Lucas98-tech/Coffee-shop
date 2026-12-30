@@ -1,12 +1,22 @@
-const modal = document.querySelector(".modal")
-const mascara = document.querySelector(".mascara-modal")
+const mapa = document.querySelector('#mapa')
+const abrir = document.querySelector('#abrir-mapa')
+const fechar = document.querySelector('#fechar-mapa')
 
-function mostrarModal(){
-         modal.style.left = '50%'
-         mascara.style.visibility = 'visible'
-}
+abrir.addEventListener('click', () => mapa.showModal())
+fechar.addEventListener('click', () => mapa.close())
+mapa.addEventListener('close', () => abrir.focus())
+mapa.addEventListener('click', evento => {
+    if (evento.target !== mapa) return
+    const caixa = mapa.getBoundingClientRect()
+    if (evento.clientX < caixa.left || evento.clientX > caixa.right ||
+        evento.clientY < caixa.top || evento.clientY > caixa.bottom) mapa.close()
+})
 
-function esconderModal (){
-          modal.style.left = '-30%'
-         mascara.style.visibility = 'hidden'
-}
+// O navegador trata Escape e torna o restante da página inerte.
+document.querySelector('#fim-mapa').addEventListener('focus', () => fechar.focus())
+fechar.addEventListener('keydown', evento => {
+    if (evento.shiftKey && evento.key === 'Tab') {
+        evento.preventDefault()
+        mapa.querySelector('iframe').focus()
+    }
+})
